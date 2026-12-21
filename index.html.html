@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>PHOTO TYPE｜写真・カメラ適性診断</title>
+<style>
+:root{--bg:#f7f7f5;--paper:#fff;--ink:#20211f;--muted:#73766f;--line:#e5e6e1;--accent:#425d52;--soft:#edf1ed;--shadow:0 12px 36px rgba(25,35,28,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.7}button,input{font:inherit}.wrap{width:min(780px,100% - 32px);margin:auto}.top{padding:24px 0 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{font-size:12px;letter-spacing:.18em;font-weight:800}.tag{font-size:11px;color:var(--muted);letter-spacing:.08em}.hero{padding:48px 0 30px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(34px,8vw,58px);line-height:1.13;letter-spacing:-.045em;margin:12px 0 18px}.hero p{color:var(--muted);max-width:570px;margin:0}.hero-visual{margin-top:28px;border-radius:18px;min-height:150px;background:linear-gradient(115deg,rgba(18,29,24,.76),rgba(18,29,24,.1)),url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=85') center 48%/cover;display:flex;align-items:end;padding:22px;color:white}.hero-visual span{font-size:12px;letter-spacing:.14em}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);margin:20px 0 40px}.btn{border:0;border-radius:999px;background:var(--ink);color:#fff;padding:14px 24px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:#eef0ec;color:var(--ink)}.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.small{font-size:12px;color:var(--muted)}.progressline{height:5px;background:#eceee9;border-radius:8px;overflow:hidden;margin:12px 0 22px}.progressline div{height:100%;background:var(--accent);width:0;transition:width .2s}.qtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.qtitle{font-size:21px;line-height:1.5;margin:12px 0 20px}.choices{display:grid;gap:10px}.choice{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.15s}.choice:hover{border-color:#9ba99f;background:#fafbf9}.choice.selected{border-color:var(--accent);background:var(--soft)}.choice input{accent-color:var(--accent);margin-top:5px}.choice b{font-size:13px;display:block;font-weight:600}.choice small{color:var(--muted);font-size:11px}.section-label{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:800;margin:28px 0 8px}.result h2{font-size:32px;line-height:1.25;letter-spacing:-.03em;margin:8px 0}.result h3{font-size:18px;margin:0 0 12px}.result p{margin:8px 0}.result-card{background:#f4f6f3;border-radius:14px;padding:20px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:12px;padding:14px}.metric strong{display:block;font-size:20px}.metric span{font-size:11px;color:var(--muted)}.camera{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.camera .rank{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.12em}.camera h4{font-size:17px;margin:4px 0}.camera p{font-size:13px;color:#555}.pill{display:inline-block;padding:4px 9px;background:var(--soft);border-radius:99px;font-size:11px;margin:3px 4px 3px 0}.bar{height:8px;background:#eceee9;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent)}.foot{font-size:11px;color:var(--muted);padding:0 0 40px}.hide{display:none!important}a{color:var(--accent)}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.hero{padding-top:36px}.qtitle{font-size:19px}.panel{margin-top:12px}.hero-visual{min-height:125px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">PHOTO TYPE</div><div class="tag">CAMERA & PHOTOGRAPHY DIAGNOSIS</div></header>
+<section class="hero" id="hero">
+<div class="eyebrow">FIND YOUR PHOTOGRAPHY STYLE</div>
+<h1>あなたに向いている<br>写真とカメラを診断。</h1>
+<p>20の質問から、写真の価値観・得意な表現・撮影スタイルを分析。あなたの予算や使い方も踏まえて、おすすめのカメラとレンズを提案します。</p>
+<div class="hero-visual"><span>SEE THE WORLD IN YOUR OWN WAY.</span></div>
+<div class="btnrow"><button class="btn" id="start">診断をはじめる</button><span class="small" style="align-self:center">全20問・約5〜7分</span></div>
+</section>
+<section id="quiz" class="panel hide">
+<div class="qtop"><span id="stepLabel">QUESTION 01 / 20</span><span id="pct">5%</span></div>
+<div class="progressline"><div id="progress"></div></div>
+<div class="section-label" id="qsection">PHOTOGRAPHY MINDSET</div>
+<div class="qtitle" id="qtitle"></div>
+<div class="choices" id="choices"></div>
+<div class="btnrow"><button class="btn secondary" id="prev">戻る</button><button class="btn" id="next" disabled>次へ</button></div>
+</section>
+<section id="result" class="panel result hide"></section>
+<footer class="foot">この診断は回答傾向に基づくエンターテインメント・参考情報です。カメラの適性を科学的に測定するものではありません。機種の価格・在庫・仕様は購入前にメーカーや販売店で確認してください。</footer>
+</div>
+<script>
+const questions=[
+["見知らぬ場所を歩いていて、思わず足を止めてしまうのは？",["壮大な景色や、印象的な光景","何気ない日常にある面白い光景","人の表情や、その場の雰囲気","珍しい建物や人工物、独特な造形"]],
+["自分が撮った写真を見返したとき、最も嬉しいのは？",["その場の空気感や感動が蘇ること","自分でも驚くほど美しく撮れていること","他の人が気づかない視点を表現できたこと","大切な人や出来事を残せていること"]],
+["次のうち、撮影していて最も楽しいのは？",["絶景や自然など、スケールの大きな被写体","街中で偶然出会う一瞬の出来事","被写体と向き合い、じっくり作り込む撮影","小さな変化や細部を発見する撮影"]],
+["100枚撮影した中で、納得できる写真が1枚だけだったら？",["その1枚に満足できれば十分","もう少し成功率を上げたいと思う","なぜ残りの99枚がダメだったのか分析する","撮影自体が楽しかったなら気にしない"]],
+["あなたにとって理想の写真は？",["見た瞬間に心を奪われる写真","何度も見返すことで魅力が増す写真","撮影者の意図やメッセージが伝わる写真","その瞬間の記憶を鮮明に残す写真"]],
+["撮影に出かけたものの、目当ての被写体がありません。",["新しい被写体を探して歩き回る","光や天候が変わるまで待ってみる","何か面白い瞬間が起きないか観察する","別の場所へ移動して目的を変える"]],
+["写真を撮るとき、最も意識していることは？",["構図や画面全体のバランス","光の向きや陰影、色合い","被写体の表情や動き、タイミング","何を伝えたい写真なのかという意図"]],
+["撮影旅行に持っていくカメラとレンズ。",["多少重くても、幅広い撮影に対応できる装備","軽量で機動力を優先した装備","目的の被写体に特化した装備","必要最低限のシンプルな装備"]],
+["目の前に素晴らしい景色が広がっています。",["広角で景色全体を写したい","望遠で印象的な部分を切り取りたい","標準レンズで自然な見た目を残したい","いろいろな焦点距離で表現を探したい"]],
+["写真を撮るとき、どちらの考えに近い？",["目で見た景色を忠実に再現したい","現実よりも美しく印象的に表現したい","自分の感じたことを自由に表現したい","その場でしか撮れない瞬間を残したい"]],
+["撮影中、理想の光ではないと感じたら？",["光が変わるまで待つ","露出や設定を工夫して撮影する","別の角度や構図を探す","その状況ならではの表現を考える"]],
+["どちらの写真に惹かれますか？",["細部まで精緻に描写された写真","大胆な構図や強いインパクトの写真","自然で飾らない雰囲気の写真","独特な色や世界観を持つ写真"]],
+["カメラを買い替えるなら、最も重視するのは？",["画質・解像感・ダイナミックレンジ","AF性能・連写・動体への対応力","小型軽量・持ち運びやすさ","操作性・撮影体験・所有する楽しさ"]],
+["もしレンズを1本しか持てないとしたら？",["広角ズーム：広大な景色や空間を写す","標準ズーム：幅広い場面に対応する","望遠ズーム：遠くの被写体を引き寄せる","単焦点：画角を固定して表現を追求する"]],
+["写真を続ける一番の理由は？",["自分が感動した景色を残したい","自分だけの表現や作品を作りたい","日常の中にある小さな発見を楽しみたい","人や場所との思い出を残したい"]],
+["カメラ・レンズを含めた機材の予算は？",["10万円以内","10万〜20万円","20万〜30万円","30万〜50万円","50万円以上","特に上限は決めていない"]],
+["新品・中古について、希望に近いのは？",["新品にこだわりたい","中古でも状態が良ければ問題ない","コストパフォーマンスを最優先","特にこだわらない"]],
+["どんな撮影環境が多い？",["日中の屋外","夜景・星空・暗い場所","屋内・イベント","動物・野鳥・スポーツ","旅行や街歩きなど、様々な環境"]],
+["写真と動画、どちらを重視する？",["写真が圧倒的に中心","写真が中心だが動画も撮りたい","半々くらい","動画もかなり重視する"]],
+["現在のカメラ環境は？",["カメラを持っていない・スマホのみ","エントリークラスのカメラ","中級クラスのカメラ","ハイエンドクラスのカメラ","すでに複数のカメラ・レンズを所有","その他"]]
+];
+const sections=["写真への価値観","写真への価値観","写真への価値観","写真への価値観","写真への価値観","撮影スタイル","撮影スタイル","撮影スタイル","撮影スタイル","撮影スタイル","撮影スタイル","表現の好み","機材の好み","機材の好み","写真への価値観","機材選びの条件","機材選びの条件","撮影環境","撮影環境","現在の機材"];
+let answers=Array(20).fill(null),idx=0;
+const $=id=>document.getElementById(id);
+$("start").onclick=()=>{$("hero").classList.add("hide");$("quiz").classList.remove("hide");renderQ();window.scrollTo(0,0)};
+function renderQ(){let q=questions[idx];$("stepLabel").textContent=`QUESTION ${String(idx+1).padStart(2,"0")} / 20`;$("pct").textContent=Math.round((idx+1)/20*100)+"%";$("progress").style.width=((idx+1)/20*100)+"%";$("qsection").textContent=sections[idx];$("qtitle").textContent=(idx+1)+". "+q[0];$("choices").innerHTML=q[1].map((v,j)=>`<label class="choice ${answers[idx]===j?"selected":""}"><input type="radio" name="answer" value="${j}" ${answers[idx]===j?"checked":""}><span><b>${v}</b></span></label>`).join("");document.querySelectorAll(".choice").forEach(el=>el.onclick=()=>{answers[idx]=Number(el.querySelector("input").value);renderChoices();$("next").disabled=false});$("prev").disabled=idx===0;$("next").textContent=idx===19?"診断結果を見る":"次へ";$("next").disabled=answers[idx]===null}
+function renderChoices(){document.querySelectorAll(".choice").forEach((el,j)=>{el.classList.toggle("selected",answers[idx]===j);el.querySelector("input").checked=answers[idx]===j})}
+$("prev").onclick=()=>{if(idx>0){idx--;renderQ()}};
+$("next").onclick=()=>{if(answers[idx]===null)return;if(idx<19){idx++;renderQ();window.scrollTo({top:$("quiz").offsetTop-10,behavior:"smooth"})}else showResult()};
+function showResult(){
+ $("quiz").classList.add("hide");$("result").classList.remove("hide");
+ const a=answers;
+ let scores={landscape:0,street:0,portrait:0,architecture:0,nature:0,documentary:0};
+ // Weighted interpretation of the 15 mindset answers.
+ const add=(k,v)=>scores[k]+=v;
+ if(a[0]===0)add("landscape",2);if(a[0]===1)add("street",2);if(a[0]===2){add("portrait",2);add("documentary",1)}if(a[0]===3)add("architecture",2);
+ if(a[1]===0)add("landscape",1);if(a[1]===1){add("landscape",1);add("architecture",1)}if(a[1]===2){add("street",1);add("architecture",1)}if(a[1]===3){add("portrait",1);add("documentary",1)}
+ if(a[2]===0)add("landscape",2);if(a[2]===1){add("street",2);add("documentary",1)}if(a[2]===2)add("portrait",2);if(a[2]===3)add("nature",2);
+ if(a[4]===0)add("landscape",1);if(a[4]===2){add("street",1);add("architecture",1);add("documentary",1)}if(a[4]===3)add("portrait",1);
+ if(a[5]===0)add("street",2);if(a[5]===1)add("landscape",1);if(a[5]===2){add("street",1);add("documentary",1)}if(a[5]===3)add("landscape",1);
+ if(a[6]===0)add("architecture",1);if(a[6]===1)add("landscape",1);if(a[6]===2){add("portrait",1);add("documentary",1)}if(a[6]===3){add("street",1);add("architecture",1)}
+ if(a[8]===0)add("landscape",2);if(a[8]===1)add("nature",2);if(a[8]===2)add("portrait",1);if(a[8]===3){add("street",1);add("documentary",1)}
+ if(a[9]===0)add("documentary",1);if(a[9]===1)add("landscape",1);if(a[9]===2){add("street",1);add("architecture",1)}if(a[9]===3)add("documentary",2);
+ if(a[11]===0)add("architecture",1);if(a[11]===1){add("street",1);add("architecture",1)}if(a[11]===2)add("documentary",1);if(a[11]===3)add("landscape",1);
+ if(a[14]===0)add("landscape",2);if(a[14]===1){add("street",1);add("architecture",1)}if(a[14]===2)add("street",2);if(a[14]===3){add("portrait",1);add("documentary",1)}
+ const names={landscape:"風景・自然",street:"ストリートスナップ",portrait:"ポートレート",architecture:"建築・造形",nature:"野鳥・マクロ・自然観察",documentary:"ドキュメンタリー"};
+ const sorted=Object.entries(scores).sort((x,y)=>y[1]-x[1]);let top=sorted[0][0],second=sorted[1][0];
+ const typeMap={landscape:["情景表現型","光や空気感、場所のスケールを捉え、見た人の記憶に残る情景を作るタイプ。"],street:["日常発見型","街や日常の中にある偶然の組み合わせを見つけ、自分の視点で切り取るタイプ。"],portrait:["感情描写型","人物の表情や関係性、その場の空気を大切にして物語を伝えるタイプ。"],architecture:["構成・造形型","線・形・余白・光を整理し、画面を意図的に構成するタイプ。"],nature:["観察・探究型","小さな変化や被写体の生態を観察し、粘り強く魅力を掘り下げるタイプ。"],documentary:["瞬間記録型","その場でしか起こらない出来事や人の営みを、自然な形で残すタイプ。"]};
+ let style=typeMap[top], budget=a[15], used=a[19], video=a[18], environment=a[17], usedNew=a[16];
+ const budgetLabel=["10万円以内","10万〜20万円","20万〜30万円","30万〜50万円","50万円以上","上限なし"][budget];
+ // Camera recommendations are tiers/shortlists, not live price quotes.
+ let recs=[];
+ if(budget===0)recs=[["中古のAPS-Cミラーレス（例：Sony α6400 / Fujifilm X-S10）","中古ボディ＋標準ズームを優先。初期費用を抑えて撮影経験を積みやすい。"],["OM SYSTEM OM-D E-M10 Mark IV（レンズキット等）","小型軽量を重視する人向け。中古・セット価格を確認。"],["Canon EOS R50（標準ズームキット）","初めてのレンズ交換式カメラとして扱いやすい候補。"]];
+ else if(budget===1)recs=[["Canon EOS R10","動体AFや操作性も重視したいAPS-C候補。標準ズームとの組み合わせを検討。"],["Sony α6400 / α6700（価格次第で中古）","AFとレンズ選択肢を重視する人向け。新品・中古の価格差を比較。"],["Fujifilm X-S20（中古含む）","写真と動画をバランスよく楽しみたい場合の候補。"]];
+ else if(budget===2)recs=[["Nikon Z5II（ボディ＋標準ズームを予算内で検討）","フルサイズの画質と操作性を重視する万能候補。レンズ込み総額に注意。"],["Canon EOS R8","軽量フルサイズ。人物・旅行・日常撮影を幅広く楽しみたい人向け。"],["Fujifilm X-T5","高解像APS-Cとダイヤル操作、色表現を楽しみたい人向け。"]];
+ else if(budget===3)recs=[["Sony α7 IV","高解像・AF・動画のバランスを重視する万能フルサイズ候補。"],["Nikon Z6III","動体や動画も含めて幅広く対応したい人向け。"],["Canon EOS R6 Mark II","人物・イベント・動体のAF性能を重視する候補。"]];
+ else recs=[["Nikon Z8","高解像と高速性能を両立した高性能フルサイズ。風景から動体まで幅広い。"],["Sony α7R V","高画素と細部描写を重視する作品撮り向け。"],["Canon EOS R5 Mark II","高解像と高速性能、写真・動画の両立を狙う上位候補。"]];
+ if(budget===5)recs=[["Nikon Z6III / Z8","万能性を重視するならZ6III、解像度と上位性能ならZ8。"],["Sony α7 IV / α7R V","バランス型ならα7 IV、細部描写重視ならα7R V。"],["Canon EOS R6 Mark II / R5 Mark II","動体・人物重視ならR6 Mark II、解像度も求めるならR5 Mark II。"]];
+ if(environment===3){recs.unshift(["OM SYSTEM OM-1 Mark II","野鳥・動物・アウトドアを最優先するなら、望遠システムも含めて検討したい候補。"]);recs=recs.slice(0,3)}
+ if(video===3){recs=recs.map((r,i)=>i===0?["Panasonic LUMIX S5II / S5IIX","動画機能・手ブレ補正・映像制作を重視する場合の候補。"]:r)}
+ let lens=top==="landscape"||top==="architecture"?"広角ズーム＋標準ズーム。建築や風景では広角、自然な遠近感や切り取りには標準域を使い分ける。":top==="street"||top==="documentary"?"標準ズームを軸に、軽快な35mm相当の単焦点を追加。撮影の機動力と画角の選択肢を両立。":top==="portrait"?"標準ズームに加え、明るい50〜85mm相当の単焦点。背景整理と自然な距離感を作りやすい。":"標準ズームを軸に、被写体に応じた望遠またはマクロ。観察対象に必要な撮影距離を優先。";
+ let envText=["日中屋外が中心。逆光耐性や階調、標準ズームの使いやすさを重視。","暗所・夜景が多い。高感度画質、明るいレンズ、手ブレ対策を重視。","屋内イベントが多い。AF、連写、暗所性能と標準ズームの明るさを重視。","望遠域とAF追従性が重要。ボディだけでなく望遠レンズの予算を確保。","旅行・街歩き中心。重量とレンズ交換の手間、標準ズームの汎用性を重視。"][environment];
+ let current=["スマホからのステップアップ。まずは標準ズームキットで撮影の幅を広げる。","入門機からの買い替えなら、レンズ資産を活かせる同一マウントも比較。","中級機を使用中なら、ボディ更新よりレンズ・撮影目的との適合を先に確認。","上位機を使用中なら、買い替えで得られる改善点を具体化する。","複数機材を所有しているなら、不足する焦点距離や用途を補う追加レンズが有力。","現在の機材を確認してから、買い替えかレンズ追加かを判断。"][used];
+ let genreText=sorted.slice(0,3).map(([k,v],i)=>`<div class="metric"><strong>${i+1}位：${names[k]}</strong><span>回答傾向スコア ${v}</span><div class="bar"><i style="width:${Math.max(8,v/Math.max(1,sorted[0][1])*100)}%"></i></div></div>`).join("");
+ let contradictions=[];
+ if(a[0]===1&&a[14]===0)contradictions.push("日常の発見を楽しみながら、最後には感動的な景色も残したい傾向。撮影対象のジャンルより「心が動いたか」が選択基準になりそうです。");
+ if(a[3]===0&&a[7]===0)contradictions.push("一枚の完成度を重視する一方、撮影時には幅広い選択肢も欲しいタイプ。撮影の自由度と作品の厳選を両立したい傾向です。");
+ if(a[4]===2&&a[9]===3)contradictions.push("意図やメッセージを大切にしつつ、その場でしか撮れない瞬間も重視。偶然の出会いを自分の表現に結びつけるタイプと考えられます。");
+ if(!contradictions.length)contradictions.push("回答には複数の価値観が共存しています。特定のジャンルに固定するより、撮影目的に応じて表現を変える柔軟さが強みになりそうです。");
+ $("result").innerHTML=`
+ <div class="eyebrow">YOUR PHOTO TYPE</div><h2>${style[0]}</h2><p>${style[1]}</p>
+ <div class="result-card"><div class="section-label" style="margin-top:0">YOUR PHOTOGRAPHY PROFILE</div><h3>${names[top]} × ${names[second]}</h3><p>最も相性が高いジャンルは<strong>${names[top]}</strong>。次点の<strong>${names[second]}</strong>の要素も組み合わせると、あなたらしい表現につながりそうです。</p></div>
+ <div class="section-label">01 / PHOTO GENRES</div><h3>向いている写真ジャンル</h3><div class="grid">${genreText}</div>
+ <p class="small">※回答の一部をジャンル別に重み付けした参考スコアです。能力や将来の上達を測定するものではありません。</p>
+ <div class="section-label">02 / STYLE</div><h3>作風・撮影スタイル</h3>
+ <p>${a[6]===3?"撮影意図を明確にし、画面の要素を整理するスタイルが合いそうです。":a[6]===0?"画面全体のバランスや配置を意識し、構図で印象を作るスタイルが合いそうです.":a[6]===1?"光の向きや陰影を活かし、時間帯や天候も表現の一部にするスタイルが合いそうです。":"被写体の動きや表情を逃さず、瞬間の力を活かすスタイルが合いそうです。"}</p>
+ <p>${a[5]===0?"現地で被写体を探す探索型。予定外の場所にも面白さを見つけられそうです。":a[5]===1?"光や条件が整うのを待つ観察型。時間をかけて場面を作る撮影と相性があります。":a[5]===2?"周囲をよく観察する発見型。偶然の配置や一瞬の出来事を拾う力を伸ばせそうです。":"場所を変えて機会を探す行動型。撮影地を柔軟に選べるのが強みです。"}</p>
+ <div class="section-label">03 / CAMERA MATCH</div><h3>おすすめカメラ候補</h3><p class="small">予算目安：${budgetLabel} ／ 購入条件：${["新品中心","中古も可","コスパ優先","こだわらない"][usedNew]}。以下は候補例で、価格・在庫をリアルタイム取得したものではありません。</p>
+ ${recs.map((r,i)=>`<div class="camera"><div class="rank">${i===0?"FIRST CHOICE":i===1?"ALTERNATIVE 02":"ALTERNATIVE 03"}</div><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join("")}
+ <div class="section-label">04 / LENS PLAN</div><h3>おすすめレンズ構成</h3><p>${lens}</p><p>${envText}</p>
+ <div class="section-label">05 / CURRENT GEAR</div><h3>今の機材から考えること</h3><p>${current}</p>
+ <div class="section-label">06 / GROWTH</div><h3>今後伸ばすとよい撮影分野</h3><ul><li>得意ジャンルで「何を伝えたいか」を撮影前に一言で決める。</li><li>同じ場所を広角・標準・望遠で撮り比べ、画角による意味の変化を確認する。</li><li>撮影後にベスト3枚を選び、構図・光・背景の理由を言語化する。</li></ul>
+ <div class="section-label">07 / HIDDEN CONTRASTS</div><h3>回答に見られる複合的な傾向</h3>${contradictions.map(t=>`<p>・${t}</p>`).join("")}
+ <div class="result-card"><h3>診断をもう一段正確にするには</h3><p>現在使っているカメラ・レンズの具体名、購入予定時期、予算がボディのみかレンズ込みかを整理すると、買い替え候補をさらに絞れます。</p></div>
+ <div class="btnrow"><button class="btn" id="share">結果を共有</button><button class="btn secondary" id="again">もう一度診断する</button></div>
+ <p class="small">診断結果はこの端末内で生成しています。回答はサーバーに送信・保存されません。カメラ候補は代表的な機種例であり、最新モデルの網羅や価格比較ではありません。</p>`;
+ $("share").onclick=async()=>{let txt=`PHOTO TYPE 診断結果\nタイプ：${style[0]}\n向いているジャンル：${names[top]}／${names[second]}\nおすすめカメラ：${recs.map(r=>r[0]).join("、")}\nhttps://`;if(navigator.share){try{await navigator.share({title:"PHOTO TYPE 診断結果",text:txt})}catch(e){}}else{try{await navigator.clipboard.writeText(txt);$("share").textContent="共有文をコピーしました"}catch(e){$("share").textContent="コピーできませんでした"}}};
+ $("again").onclick=()=>{answers=Array(20).fill(null);idx=0;$("result").classList.add("hide");$("quiz").classList.remove("hide");renderQ();window.scrollTo(0,0)};
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body></html>
